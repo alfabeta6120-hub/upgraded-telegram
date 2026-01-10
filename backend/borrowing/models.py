@@ -3,33 +3,36 @@ from books.models import Book
 from users.models import User
 
 
-"""Создаем класс экземпляр книги"""
+"""Создаем Модель BookCopy (экземпляр книги)"""
 class BookCopy(models.Model):
     
     # Инвентарный номер книги
     inventory_number = models.PositiveIntegerField()
     
     # Статус книги
-    status = models.CharField(choices=[
+    status = models.CharField(max_length=20,choices=[
         ('available','доступна'),
         ('issued','выдана'),
         ('repaired','ремонт')
     ])
-    # Передаю класс книга по первичному ключу
-    book = models.ForeignKey(Book,on_delete=models.CASCADE)
-    
     # Количество книг
     quantity = models.CharField(max_length=5)
     
+    """Передаем атрибут по первичному ключу"""
+    book = models.ForeignKey(Book,on_delete=models.CASCADE)
+    
+    
+    
+    """Передаем магический метод str"""
     def __str__(self) -> str:
         return self.quantity
     
     
-"""Создаю класс выдача книги"""
+"""Создаем Модель Borrowing (выдача книги)"""
 class Borrowing(models.Model):
     
     # бронирование книг
-    book_booking = models.CharField(choices=[
+    book_booking = models.CharField(max_length=20,choices=[
         ('Three days','три дня'),
         ('seven days','семь дней'),
     ])
@@ -43,7 +46,13 @@ class Borrowing(models.Model):
     # Штраф
     fine = models.PositiveIntegerField()
     
-    """Передаю классы по первичному ключу"""
-    bookCopy = models.ForeignKey(BookCopy,on_delete=models.CASCADE)   
+    """Передаем Модели по первичному ключу"""
+    # тип книги
+    book_copy = models.ForeignKey(BookCopy,on_delete=models.CASCADE) 
+    # пользователь  
     user = models.ForeignKey(User,on_delete=models.CASCADE)
+    
+    """Передаем магический метод str"""
+    def __str__(self) -> str:
+        return self.book_booking
     

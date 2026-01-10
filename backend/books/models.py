@@ -1,11 +1,11 @@
 
 from django.db import models
 
-"""Создаем модель Author и берем импорт из Базы данных Django"""
+"""Создаем модель Author (Автор) и берем импорт из Базы данных Django"""
 class Author(models.Model):
     
-    """Передает стандартные атрибуты"""
-    
+    """Передаем стандартные атрибуты"""
+    # имя
     name = models.CharField(max_length=20)
     # год рождения
     year_of_birth = models.CharField(max_length=10)
@@ -14,45 +14,62 @@ class Author(models.Model):
     # страна
     country = models.CharField(max_length=15)
     
-    """Передаем магический метот str"""
+    """Передаем магический метод str"""
     def __str__(self) -> str:
         return self.name
     
-     
-    """Создаем класс жанр книги"""  
+       
+"""Создаем Модель Genre (жанр книги)"""  
 class Genre(models.Model):
     
+    # заголовок жанра книги
     title = models.CharField(max_length=20,choices=[
         ('drama','драма' ),
         ('comedi','комедия'),
         ('fantastic','фантастика'),
     ])
-
+    
+    """Передаем магический метод str"""
     def __str__(self) -> str:
         return self.title
     
     
-    """создаем класс тип книги"""
+"""Создаем Модель BookType(Тип книги)""" 
 class  BookType(models.Model):
     
+    # тип книги
     book_type = models.CharField(max_length=100,choices=[
         ('glossy','глянцевая'),
         ('hardcover books','твердый переплет'),
         ('softcover books','мягкий переплет'),   
     ])
-       
+    
+    """Передаем магический метод str"""   
     def __str__(self) -> str:
-         return self.book_type  
+         return self.book_type 
+      
 
-    """Создаем класс книга"""
+"""Создаем Модель Book(книга)"""
 class Book(models.Model):
     
+    # Заголовок книги
     title = models.CharField(max_length=20)
     
-    """Эти атрибуты передаются по первичному ключу"""
+    """Передаем атрибуты передаются по первичному ключу"""
+    # Тип книги
     book_type = models.ManyToManyField(BookType,blank=True)
+    # Автор
     author = models.ForeignKey(Author,on_delete=models.CASCADE)
+    # Жанр
     genre = models.ManyToManyField(Genre,blank=True)
     
+    """Передаем магический метод str"""
     def __str__(self) -> str:
         return self.title
+    
+    
+    
+    
+    
+    
+    

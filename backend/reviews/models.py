@@ -1,17 +1,23 @@
 from django.db import models
+from users.models import User
 
-"""Создаем модель класса отзывы"""
+"""Создаем Модель Reviews (отзывы)"""
 class Reviews(models.Model):
-    # Автор отзыва
-    review_author = models.CharField(max_length=30)
+    
+    """Передаем автора отзыва по первичному ключу """
+    review_author = models.ForeignKey(User,on_delete=models.CASCADE)
+    
+    # текст отзыва
     text = models.TextField(blank=True)
+    
     # оценка
-    estimation = models.CharField(choices=[
+    estimation = models.CharField(max_length=20,choices=[
         ('badly','плохо'),
         ('good','хорошо'),
         ('excellent','отлично'),
         
-        
     ])
+    
+    """Передаем магический метод str"""
     def __str__(self) -> str:
-        return self.review_author
+        return self.text

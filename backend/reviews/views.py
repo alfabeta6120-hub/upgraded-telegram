@@ -1,3 +1,12 @@
-from django.shortcuts import render
+from .models import Reviews
+from .serializers import ReviewsSerializer
+from rest_framework import viewsets
 
-# Create your views here.
+
+"""Создаем Представление для Модели Reviews(отзывы)"""
+class ReviewsViewSet(viewsets.ModelViewSet):
+    
+    queryset = Reviews.objects.all()
+    serializer_class = ReviewsSerializer
+    
+    
